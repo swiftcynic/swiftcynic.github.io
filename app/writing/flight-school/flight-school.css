@@ -1,0 +1,704 @@
+/* Flight school post. Builds on ../piece-rates/case-study.css and ../crop-pests/crop-pests.css. */
+
+.fs-with {
+  font-weight: 400;
+  color: var(--ink-muted);
+}
+.fs-with::before {
+  content: "· ";
+}
+
+/* ------------------------------------------------------------ game shots */
+.fs-shots {
+  display: grid;
+  gap: var(--s-lg);
+}
+.fs-shots figure {
+  margin: 0;
+  background: var(--canvas);
+  box-shadow: var(--shadow-2);
+}
+.fs-shots img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+.fs-shots figure:first-child img {
+  aspect-ratio: 16 / 10;
+  object-fit: cover;
+}
+.fs-shots figcaption {
+  padding: 12px 16px;
+  color: var(--ink-muted);
+}
+.fs-real {
+  max-width: 940px;
+  margin: 0 auto 64px;
+}
+.fs-real img {
+  display: block;
+  width: 100%;
+  height: auto;
+  margin-bottom: var(--s-sm);
+}
+
+/* --------------------------------------------------------- shared svg type */
+.fs-figure svg text {
+  font-family: var(--font-mono-stack);
+}
+
+/* ------------------------------------------------------------- RL loop */
+.fs-steps {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  align-items: center;
+}
+.fs-step {
+  height: 40px;
+  padding: 0 14px;
+  border: 1px solid var(--ink);
+  background: var(--canvas);
+  color: var(--ink);
+  font: 500 14px/1 var(--font-sans-stack);
+  cursor: pointer;
+}
+.fs-step[aria-selected="true"] {
+  background: var(--ink);
+  color: var(--on-primary);
+}
+.fs-play {
+  min-width: 88px;
+  margin-left: auto;
+}
+.fs-loop {
+  display: grid;
+  grid-template-columns: 1.5fr 1fr;
+  gap: 40px;
+  align-items: center;
+}
+.fs-loop-svg {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+.fs-node rect {
+  fill: var(--surface-warm);
+  stroke: var(--hairline);
+  stroke-width: 1.5;
+  transition: fill 0.3s, stroke 0.3s;
+}
+.fs-node.is-on rect {
+  fill: #fff;
+  stroke: var(--ink);
+  stroke-width: 2;
+}
+.fs-node text {
+  text-anchor: middle;
+}
+.fs-node-k {
+  font-size: 12px;
+  fill: var(--eyebrow-red);
+  letter-spacing: 1px;
+}
+.fs-node-t {
+  font: 500 19px var(--font-sans-stack) !important;
+  fill: var(--ink);
+}
+.fs-node-s {
+  font-size: 12px;
+  fill: var(--ink-muted);
+}
+.fs-node-plane path {
+  fill: none;
+  stroke: var(--primary);
+  stroke-width: 3;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.fs-net-edge {
+  stroke: var(--ink-pale);
+  stroke-width: 1;
+}
+.fs-net-node {
+  fill: #fff;
+  stroke: var(--ink);
+  stroke-width: 1.5;
+}
+.fs-net-node.is-out {
+  fill: var(--primary);
+  stroke: var(--primary);
+}
+.fs-arrow {
+  fill: none;
+  stroke: var(--ink-pale);
+  stroke-width: 2;
+  transition: stroke 0.3s;
+}
+.fs-arrow.is-hot {
+  stroke: var(--ink);
+  stroke-width: 2.5;
+}
+.fs-arrow.is-reward.is-hot {
+  stroke: var(--primary);
+}
+.fs-arrow.is-learn.is-hot {
+  stroke: var(--link);
+}
+.fs-arrow-head {
+  fill: var(--ink-muted);
+}
+.fs-arrow-label {
+  text-anchor: middle;
+  font-size: 13px;
+  fill: var(--ink-subtle);
+  transition: fill 0.3s;
+}
+.fs-arrow-label.is-hot {
+  fill: var(--ink);
+}
+.fs-packet {
+  fill: var(--primary);
+  stroke: #fff;
+  stroke-width: 2;
+}
+.fs-loop-text {
+  border-left: 3px solid var(--primary);
+  padding-left: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  min-height: 190px;
+}
+.fs-loop-text .label-mono {
+  color: var(--eyebrow-red);
+}
+.fs-loop-text h4 {
+  font-size: 24px;
+  line-height: 32px;
+  font-weight: 500;
+}
+.fs-loop-text p {
+  font-size: 16px;
+  line-height: 25px;
+  color: var(--ink);
+}
+
+/* ---------------------------------------------------------- LiDAR sandbox */
+.fs-lidar {
+  display: grid;
+  grid-template-columns: 1.45fr 1fr;
+  gap: 32px;
+  align-items: start;
+}
+.fs-lidar-svg {
+  width: 100%;
+  height: auto;
+  display: block;
+  touch-action: none;
+  user-select: none;
+}
+.fs-ray {
+  stroke: var(--link);
+  stroke-width: 2;
+  stroke-opacity: 0.55;
+}
+.fs-ray.is-hit {
+  stroke: var(--primary);
+  stroke-opacity: 1;
+}
+.fs-ray-hit {
+  fill: var(--primary);
+  stroke: #fff;
+  stroke-width: 2;
+}
+.fs-rock {
+  cursor: grab;
+  outline: none;
+}
+.fs-rock circle {
+  fill: #a2643f;
+  stroke: #fff;
+  stroke-width: 2;
+}
+.fs-rock.is-drag circle,
+.fs-rock:focus-visible circle {
+  stroke: var(--ink);
+  stroke-width: 3;
+}
+.fs-rock.is-drag {
+  cursor: grabbing;
+}
+.fs-rock-line {
+  fill: none;
+  stroke: #c98b63;
+  stroke-width: 3;
+  stroke-linecap: round;
+}
+.fs-rock-label {
+  text-anchor: middle;
+  font-size: 11px;
+  fill: #fff;
+  pointer-events: none;
+}
+.fs-cp {
+  cursor: grab;
+}
+.fs-cp rect {
+  fill: #e6772e;
+  stroke: #fff;
+  stroke-width: 2;
+}
+.fs-cp-hit {
+  fill: transparent;
+}
+.fs-cp-label {
+  text-anchor: middle;
+  font-size: 11px;
+  fill: var(--ink-muted);
+  letter-spacing: 1px;
+  pointer-events: none;
+}
+.fs-cp-vec {
+  stroke: var(--success);
+  stroke-width: 2.5;
+  stroke-dasharray: 6 5;
+}
+.fs-plane path {
+  fill: var(--primary);
+  stroke: var(--primary);
+  stroke-width: 4;
+  stroke-linejoin: round;
+  stroke-linecap: round;
+}
+.fs-obs {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+.fs-obs-row {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.fs-obs-row .label-mono {
+  color: var(--ink-muted);
+}
+.fs-obs-cells {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: 4px;
+}
+.fs-obs-cell {
+  position: relative;
+  height: 56px;
+  background: var(--surface-warm);
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+}
+.fs-obs-cell i {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: calc(var(--v) * 100%);
+  background: var(--link);
+  opacity: 0.22;
+  border-radius: 2px 2px 0 0;
+  transition: height 0.15s;
+}
+.fs-obs-cell b {
+  position: relative;
+  font: 400 11px/1 var(--font-mono-stack);
+  color: var(--ink);
+  padding-bottom: 6px;
+}
+.fs-obs-vec {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.fs-obs-vec code {
+  font: 400 13px/20px var(--font-mono-stack);
+  background: var(--surface-warm);
+  padding: 6px 10px;
+  white-space: pre;
+}
+.fs-obs-total {
+  font-size: 15px;
+  line-height: 22px;
+  color: var(--ink-muted);
+}
+.fs-obs-total strong {
+  font: 400 28px/1 var(--font-mono-stack);
+  color: var(--primary);
+  margin-right: 6px;
+}
+
+/* -------------------------------------------------------------- PPO clip */
+.fs-clip-ctrl {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 24px;
+  align-items: flex-end;
+}
+.fs-clip-ctrl .cs-slider {
+  flex: 1 1 240px;
+}
+.fs-clip-note {
+  border-left: 3px solid var(--primary);
+  padding-left: 12px;
+  margin-bottom: var(--s-md);
+  font-size: 15px;
+  line-height: 23px;
+  max-width: 820px;
+}
+
+/* --------------------------------------------------------- reward school */
+.fs-school-ctrl {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+.fs-school-segs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+.fs-school-svg {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+.fs-grid-ring {
+  fill: none;
+  stroke: var(--hairline);
+  stroke-width: 1;
+}
+.fs-grid-label {
+  font-size: 10px;
+  fill: var(--ink-subtle);
+}
+.fs-zone {
+  fill: rgba(235, 22, 0, 0.08);
+  stroke: var(--primary);
+  stroke-width: 2;
+  transition: r 0.35s ease;
+}
+.fs-zone-step {
+  fill: none;
+  stroke: var(--ink-pale);
+  stroke-width: 1;
+  stroke-dasharray: 3 4;
+  transition: r 0.35s ease;
+}
+.fs-zone-step.is-on {
+  stroke: transparent;
+}
+.fs-dot {
+  fill: #fff;
+  stroke: var(--ink-subtle);
+  stroke-width: 1.5;
+  transition: cx 0.4s ease, cy 0.4s ease, fill 0.2s;
+}
+.fs-dot.is-in {
+  fill: var(--primary);
+  stroke: #fff;
+  stroke-width: 2;
+}
+.fs-gate {
+  fill: #e6772e;
+}
+.fs-stair {
+  fill: var(--ink-pale);
+  transition: height 0.3s, y 0.3s;
+}
+.fs-stair.is-on {
+  fill: var(--primary);
+}
+.fs-stair-k {
+  font-size: 10px;
+  fill: var(--ink-muted);
+  letter-spacing: 1px;
+}
+.fs-stair-n {
+  text-anchor: middle;
+  font-size: 11px;
+  fill: var(--ink);
+}
+
+/* ------------------------------------------------- maths (Computer Modern) */
+.fs .katex {
+  font-size: 1.12em; /* Computer Modern runs small next to DM Sans */
+  letter-spacing: 0;
+  text-transform: none;
+}
+.tex {
+  white-space: nowrap;
+}
+.tex-block {
+  display: block;
+  overflow-x: auto;
+  overflow-y: hidden;
+  padding: 4px 0;
+}
+.fs .tex-block .katex-display {
+  margin: 14px 0;
+}
+.tex-narrow {
+  display: none;
+}
+/* A number that changes live, matching the maths beside it */
+.tex-num {
+  font: 400 1.21em/1 KaTeX_Main, "CMU Serif", serif;
+}
+/* A single variable inside SVG text or a plain string */
+.fs .tex-var,
+.fs-figure svg .tex-var {
+  font-family: KaTeX_Math, "CMU Serif", serif;
+  font-style: italic;
+  font-size: 1.2em;
+}
+.fs-figure svg .tex-var.is-sub {
+  font-size: 0.85em;
+}
+.cs-x-title {
+  margin-top: 8px;
+  text-align: center;
+  font-size: 13px;
+  color: var(--ink-muted);
+}
+
+/* ------------------------------------- algorithms, as LaTeX would set them */
+.fs-algo-stack {
+  display: grid;
+  gap: 40px;
+  max-width: 820px;
+  margin: 0 auto;
+}
+.fs-algo,
+.fs-algo-where {
+  min-width: 0;
+  font: 500 18px/28px "CMU Serif", "Latin Modern Roman", serif;
+  color: var(--ink);
+}
+.fs-algo strong {
+  font-weight: 700;
+}
+.fs .fs-algo .katex,
+.fs .fs-algo-where .katex {
+  font-size: 1em;
+}
+.fs-algo {
+  border-top: 2px solid var(--ink);
+  border-bottom: 1px solid var(--ink);
+}
+.fs-algo-title {
+  padding: 6px 0;
+  border-bottom: 1px solid var(--ink);
+}
+.fs .fs-algo ol {
+  margin: 0;
+  padding: 10px 0;
+}
+.fs-algo li {
+  display: flex;
+  gap: 10px;
+  padding: 2px 0;
+}
+.fs-algo li > div {
+  flex: 1;
+  min-width: 0;
+}
+.fs-algo li.is-indent > div {
+  padding-left: 24px;
+}
+.fs-algo-n {
+  flex: none;
+  width: 22px;
+  text-align: right;
+  font-size: 0.8em;
+}
+.fs-algo mark {
+  background: var(--mint);
+  color: inherit;
+  padding: 2px 0;
+  box-decoration-break: clone;
+  -webkit-box-decoration-break: clone;
+}
+.is-vanilla .fs-added,
+.is-academic .fs-only-vanilla {
+  display: none;
+}
+
+/* ---------------------------------------------------------- system flow */
+.fs-on-dark {
+  margin-bottom: 48px;
+}
+.fs-flow {
+  margin: 0;
+}
+.fs-flow-head {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-bottom: 24px;
+}
+.fs-flow-head .label-mono {
+  color: var(--coral-soft);
+}
+.fs-flow-head h3 {
+  font-size: 28px;
+  line-height: 36px;
+  font-weight: 500;
+  color: var(--on-primary);
+}
+.fs-flow-head p {
+  color: var(--ink-pale);
+}
+.fs-flow-row {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 12px;
+  counter-reset: stage;
+}
+.fs-flow-stage {
+  position: relative;
+  text-align: left;
+  background: var(--navy-card);
+  border: 1px solid var(--navy-panel);
+  border-top: 3px solid var(--navy-teal);
+  padding: 20px 18px;
+  color: var(--ink-pale);
+  font: inherit;
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  transition: background 0.2s, border-color 0.2s;
+}
+.fs-flow-stage:not(:last-child)::after {
+  content: "→";
+  position: absolute;
+  right: -11px;
+  top: 22px;
+  color: var(--ink-subtle);
+  font-size: 14px;
+  z-index: 1;
+}
+.fs-flow-stage strong {
+  color: var(--on-primary);
+  font-size: 17px;
+  line-height: 24px;
+  font-weight: 500;
+}
+.fs-flow-stage ul {
+  display: grid;
+  gap: 4px;
+}
+.fs-flow-stage li {
+  font: 400 12px/18px var(--font-mono-stack);
+}
+.fs-flow-k {
+  font: 400 12px/1 var(--font-mono-stack);
+  color: var(--ink-subtle);
+}
+.fs-flow-stage.is-new {
+  border-top-color: var(--coral);
+}
+.fs-flow-stage[aria-selected="true"] {
+  background: var(--navy-panel);
+  border-color: var(--navy-teal);
+  border-top-color: var(--coral);
+}
+.fs-flow-badge {
+  position: absolute;
+  top: 16px;
+  right: 14px;
+  font: 500 10px/16px var(--font-mono-stack);
+  background: var(--mint);
+  color: var(--ink);
+  padding: 0 8px;
+  border-radius: var(--r-badge);
+}
+.fs-flow-body {
+  margin-top: 24px;
+  padding: 20px 24px;
+  background: var(--navy-card);
+  border-left: 3px solid var(--coral);
+  color: #dfe7ea;
+  font-size: 17px;
+  line-height: 27px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  max-width: 900px;
+}
+.fs-flow-body .label-mono {
+  color: var(--coral-soft);
+}
+.fs-flow-src {
+  display: block;
+  margin-top: 16px;
+  font-size: 12px;
+  color: var(--ink-subtle);
+}
+
+/* ---------------------------------------------------------------- results */
+.fs-final strong {
+  font-size: 30px;
+}
+.fs-final-dot {
+  display: inline-block;
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  margin-right: 8px;
+  vertical-align: -1px;
+}
+
+/* ------------------------------------------------------------- responsive */
+@media (max-width: 992px) {
+  .fs-loop,
+  .fs-lidar {
+    grid-template-columns: 1fr;
+  }
+  .fs-flow-row {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  .fs-flow-stage::after {
+    display: none;
+  }
+  .fs-loop-text {
+    min-height: 0;
+  }
+}
+@media (max-width: 640px) {
+  .tex-wide {
+    display: none;
+  }
+  .tex-narrow {
+    display: inline;
+  }
+  .fs-flow-row {
+    grid-template-columns: 1fr;
+  }
+  .fs-play {
+    margin-left: 0;
+  }
+  .fs-algo,
+  .fs-algo-where {
+    font-size: 16px;
+    line-height: 25px;
+  }
+  .fs-algo li.is-indent > div {
+    padding-left: 10px;
+  }
+}
+.fs-nocase {
+  text-transform: none;
+}
+.fs-stair-k {
+  font-size: 9px !important;
+}

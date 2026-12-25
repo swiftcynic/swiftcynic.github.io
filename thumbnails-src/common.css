@@ -1,0 +1,9 @@
+@import url("https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600&display=block");
+html,body{margin:0;padding:0;background:#0b2026}
+.t{position:relative;width:1280px;height:720px;overflow:hidden;background:radial-gradient(120% 90% at 70% 45%,#143d4a 0%,#0b2026 62%);font-family:"DM Sans",sans-serif;color:#fff}
+.t svg{position:absolute;inset:0}
+.mono{font-family:"DM Mono",monospace}
+.kicker{position:absolute;left:72px;top:64px;font:500 22px/1 "DM Mono",monospace;letter-spacing:2px;color:#ff9e94;text-transform:uppercase}
+.title{position:absolute;left:72px;bottom:72px;font:500 76px/80px "DM Sans",sans-serif;letter-spacing:-1.5px;color:#fff}
+.title em{font-style:normal;color:#ff5f46}
+.bar{position:absolute;left:0;top:0;bottom:0;width:10px;background:#eb1600}

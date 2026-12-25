@@ -1,46 +1,37 @@
-"use client";
-import { useEffect } from "react";
-import Typed from "typed.js";
+import { site } from "@/data/site";
+import MilestoneSpiral from "./MilestoneSpiral";
+import RollText from "./RollText";
 
-type HeroProps = {
-  mouse?: boolean;
-};
-
-const Hero = ({ mouse }: HeroProps) => {
-  useEffect(() => {
-    // Create the timeout here
-    const timerId = setTimeout(() => {
-      // Perform action after the delay
-      new Typed(".typed-subtitle", {
-        strings: ["Based in Sydney.", "Masters in Data Science @ UNSW.", "Bachelors in Computer Science @ DJ Sanghvi."],
-        loop: true,
-        typeSpeed: 60,
-        backSpeed: 30,
-      });
-      console.log("Timeout executed!");
-    }, 500); // 3-second delay
-
-    return () => clearTimeout(timerId);
-  }, []);
-  
+export default function Hero() {
   return (
-    <div className="section started" style={{ height: "90vh" }}>
-      <div className="centrize full-width">
-        <div className="vertical-center">
-          <div className="started-content">
-            <div className="h-title glitch-effect" data-text="I'm Dhruv Salot">
-              I'm <span>Dhruv Salot</span>
-            </div>
-            <span className="typed-subtitle" />
+    <section id="top" className="hero band-white">
+      <div className="container hero-grid">
+        <div>
+          <span className="eyebrow">{site.role}</span>
+          {/* Ink for the main words, red for the one that matters most, grey for the rest. */}
+          <h1 className="t-display hero-title">
+            <b>
+              I&apos;m <img className="hero-photo" src="/profile/dhruv-hero.jpg" alt="" width={320} height={320} /> {site.name}.
+            </b>{" "}
+            I design <b>data pipelines</b> that teams can <em>trust</em> and turn raw data into <b>dashboards</b> and{" "}
+            <b>insights</b> people actually use.
+          </h1>
+          <div className="hero-actions">
+            <a className="btn btn-primary btn-roll" href="/#projects">
+              <RollText>Explore my projects</RollText>
+            </a>
+            <a className="btn btn-dark" href={site.githubUrl} target="_blank" rel="noreferrer">
+              View GitHub
+            </a>
+          </div>
+          <div className="hero-meta label-mono">
+            <span className="open-to-work">Open to work</span>
+            <span>{site.location}</span>
+            <span>{site.study}</span>
           </div>
         </div>
+        <MilestoneSpiral />
       </div>
-      {mouse && (
-        <a href="#" className="mouse_btn">
-          <span className="ion ion-mouse"></span>
-        </a>
-      )}
-    </div>
+    </section>
   );
-};
-export default Hero;
+}
