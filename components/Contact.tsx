@@ -1,4 +1,5 @@
 import { faqs, site } from "@/data/site";
+import RollText from "./RollText";
 
 export default function Contact() {
   return (
@@ -16,7 +17,7 @@ export default function Contact() {
           </p>
           <div className="cta-actions">
             <a className="btn btn-primary btn-lg" href={`mailto:${site.email}`}>
-              Email me
+              <RollText>Email me</RollText>
             </a>
             <a className="btn btn-outline-dark btn-lg" href={site.linkedinUrl} target="_blank" rel="noreferrer">
               Connect on LinkedIn

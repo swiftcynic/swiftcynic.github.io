@@ -86,7 +86,7 @@ export default function WorldStories() {
               stage.current?.scrollIntoView({ block: "start" });
             }}
           >
-            {next === 0 ? "Back to" : "Continue to"} {stories[next].issue.toLowerCase()}
+            {`${next === 0 ? "Back to" : "Continue to"} ${stories[next].issue.toLowerCase()}`}
           </button>
         </div>
       </div>

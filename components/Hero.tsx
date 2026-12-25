@@ -17,7 +17,7 @@ export default function Hero() {
             <b>insights</b> people actually use.
           </h1>
           <div className="hero-actions">
-            <a className="btn btn-primary btn-roll" href="/#projects">
+            <a className="btn btn-primary" href="/#projects">
               <RollText>Explore my projects</RollText>
             </a>
             <a className="btn btn-dark" href={site.githubUrl} target="_blank" rel="noreferrer">

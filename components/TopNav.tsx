@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import { nav, site } from "@/data/site";
+import RollText from "./RollText";
 
 export default function TopNav() {
   const [open, setOpen] = useState(false);
@@ -34,7 +35,7 @@ export default function TopNav() {
             Résumé
           </a>
           <a className="btn btn-primary btn-nav" href="/#contact">
-            Hire me
+            <RollText>Hire me</RollText>
           </a>
           <button
             className="menu-toggle"

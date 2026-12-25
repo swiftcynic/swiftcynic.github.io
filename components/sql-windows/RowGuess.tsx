@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import RollText from "@/components/RollText";
 
 // "Make a guess first": the reader commits to a row count before the first figure shows it.
 export default function RowGuess() {
@@ -46,7 +47,7 @@ export default function RowGuess() {
         </span>
         {!revealed ? (
           <button type="button" className="btn btn-primary" onClick={() => setRevealed(true)}>
-            Reveal the answer
+            <RollText>Reveal the answer</RollText>
           </button>
         ) : (
           <button type="button" className="btn btn-dark" onClick={() => setRevealed(false)}>

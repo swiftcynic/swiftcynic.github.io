@@ -16,6 +16,7 @@ import { site } from "@/data/site";
 import { colabUrl, datasetUrl, repoUrl, runs } from "@/data/crop-pests";
 import "../piece-rates/case-study.css";
 import "./crop-pests.css";
+import RollText from "@/components/RollText";
 
 export const metadata: Metadata = {
   title: `What does a pest detector look at? | ${site.fullName}`,
@@ -83,7 +84,7 @@ export default function CropPestsPost() {
             </div>
             <div className="hero-actions pd-hero-actions">
               <a className="btn btn-primary" href={colabUrl} target="_blank" rel="noreferrer">
-                Open the notebook in Colab
+                <RollText>Open the notebook in Colab</RollText>
               </a>
               <a className="btn btn-outline-dark" href={repoUrl} target="_blank" rel="noreferrer">
                 frcnn-utils on GitHub
@@ -423,7 +424,7 @@ export default function CropPestsPost() {
               <p>Change one thing, measure it the same way every time, and look at the mistakes, not just the score.</p>
               <div className="cta-actions">
                 <Link className="btn btn-primary btn-lg" href="/projects/frcnn-utils">
-                  See frcnn-utils
+                  <RollText>See frcnn-utils</RollText>
                 </Link>
                 <Link className="btn btn-outline-dark btn-lg" href="/#projects">
                   All projects

@@ -4,6 +4,7 @@ import { useEffect, useRef, useState } from "react";
 import ChartFrame, { Key } from "./ChartFrame";
 import { C, axis, note, reducedMotion, useChart } from "./chartKit";
 import { productivity, productivityYears as YEARS } from "@/data/piece-rates";
+import RollText from "@/components/RollText";
 
 const FIRST = YEARS[0];
 const LAST = YEARS[YEARS.length - 1];
@@ -151,7 +152,7 @@ export default function ProductivityRace() {
                 setPlaying((p) => !p);
               }}
             >
-              {playing ? "Pause" : year >= LAST ? "Replay 1934 → 1971" : "Play"}
+              <RollText>{playing ? "Pause" : year >= LAST ? "Replay 1934 → 1971" : "Play"}</RollText>
             </button>
             <label htmlFor="yr" className="label-mono">
               Year <strong>{year}</strong>

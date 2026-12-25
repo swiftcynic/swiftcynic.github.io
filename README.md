@@ -12,15 +12,14 @@ npm run build    # static export to ./out (host on GitHub Pages, Vercel, Netlify
 
 ## Where to edit
 - `data/projects.ts` — your GitHub projects. Six real projects drafted from github.com/swiftcynic. Each gets its own page at `/projects/<slug>`.
-- `data/site.ts` — name, links, tools strip, stats, skills, writing, FAQ. Lines marked `PLACEHOLDER` are guesses.
+- `data/site.ts` — name, links, tools strip, stats, skills, certifications, writing, FAQ. Lines marked `PLACEHOLDER` are guesses.
 - `app/globals.css` — design tokens from design.md at the top, then one block per component.
 - `components/` — one file per section, in page order: TopNav, Hero, ToolStrip, Projects, Writing, WorldStories (in `world/`), Skills, Contact, Footer.
 
 ## Hero
 
 The spiral (`components/MilestoneSpiral.tsx`) is a timeline of data engineering and AI since 1945, drawn as plain SVG with no chart
-library. Add or edit milestones in `data/milestones.ts`. The isometric drawings around it are in
-`components/SpiralArt.tsx`, and their notes are in `MilestoneSpiral.tsx`. The portrait in the title is in `public/profile/`.
+library. Add or edit milestones in `data/milestones.ts`. The portrait in the title is in `public/profile/`.
 
 ## Equations
 

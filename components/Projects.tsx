@@ -6,6 +6,7 @@ import { categories, projects, type Category, type Project } from "@/data/projec
 import { site } from "@/data/site";
 import ProjectIcon from "./ProjectIcon";
 import RetailIQFlow from "./RetailIQFlow";
+import RollText from "./RollText";
 
 function ProjectCard({ p }: { p: Project }) {
   return (
@@ -86,7 +87,7 @@ export default function Projects() {
 
         <div className="projects-foot">
           <a className="btn btn-primary" href={`${site.githubUrl}?tab=repositories`} target="_blank" rel="noreferrer">
-            See all repositories
+            <RollText>See all repositories</RollText>
           </a>
         </div>
       </div>
@@ -112,7 +113,7 @@ function FeaturedPanel({ p }: { p: Project }) {
   const actions = (
     <div className="platform-panel-actions">
       <Link className="btn btn-primary" href={`/projects/${p.slug}`}>
-        Explore the project
+        <RollText>Explore the project</RollText>
       </Link>
       <a className="btn btn-dark" href={p.repo} target="_blank" rel="noreferrer">
         View on GitHub

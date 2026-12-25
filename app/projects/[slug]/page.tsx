@@ -7,6 +7,7 @@ import ProjectIcon from "@/components/ProjectIcon";
 import Footer from "@/components/Footer";
 import { getProject, projects } from "@/data/projects";
 import { site } from "@/data/site";
+import RollText from "@/components/RollText";
 
 type Params = { params: Promise<{ slug: string }> };
 
@@ -45,11 +46,11 @@ export default async function ProjectPage({ params }: Params) {
             <div className="hero-actions">
               {p.demo && (
                 <a className="btn btn-primary" href={p.demo} target="_blank" rel="noreferrer">
-                  {p.demoLabel ?? "Live demo"}
+                  <RollText>{p.demoLabel ?? "Live demo"}</RollText>
                 </a>
               )}
               <a className={p.demo ? "btn btn-dark" : "btn btn-primary"} href={p.repo} target="_blank" rel="noreferrer">
-                {isGitHub ? "View on GitHub" : "View profile"}
+                <RollText>{isGitHub ? "View on GitHub" : "View profile"}</RollText>
               </a>
             </div>
           </div>
@@ -135,13 +136,23 @@ export default async function ProjectPage({ params }: Params) {
                     Read the write-up
                   </span>
                   <Link className="writeup-link" href={p.writeup.href}>
-                    {p.writeup.thumb && <img src={p.writeup.thumb} alt="" />}
-                    <span>{p.writeup.title}</span>
+                    {p.writeup.thumb && (
+                      <span className="writeup-img">
+                        <img src={p.writeup.thumb} alt="" />
+                        <span className="writeup-cue" aria-hidden="true">
+                          <span className="writeup-cue-text">
+                            <span>Read now</span>
+                          </span>
+                          <span className="writeup-cue-arrow">→</span>
+                        </span>
+                      </span>
+                    )}
+                    <span className="writeup-title">{p.writeup.title}</span>
                   </Link>
                 </>
               )}
               <a className="btn btn-primary" href={p.demo ?? p.repo} target="_blank" rel="noreferrer" style={{ marginTop: 8 }}>
-                {p.demo ? p.demoLabel ?? "Live demo" : "Open repository"}
+                <RollText>{p.demo ? p.demoLabel ?? "Live demo" : "Open repository"}</RollText>
               </a>
             </aside>
           </div>

@@ -2,7 +2,6 @@
 
 import { useEffect, useRef, useState, type PointerEvent } from "react";
 import { milestones, type Field, type Milestone } from "@/data/milestones";
-import { Database, EarlyComputer, Magnifier, Robot } from "./SpiralArt";
 
 // Hero visual: 80 years of computing wound into one spiral, 25 years to a turn.
 // AI milestones stand on the outside of the line and data engineering on the inside, so the
@@ -143,70 +142,45 @@ export default function MilestoneSpiral() {
 
   return (
     <figure className="spiral" aria-label="Timeline of data engineering and artificial intelligence since 1945">
-      {/* Notes for someone seeing the chart for the first time. They overlap the edges of the panel,
-          and the drawing for a field lifts while one of its milestones is showing. */}
-      <div className="spiral-note intro">
-        <EarlyComputer />
-        <div>
-          <strong>The story of data engineering and AI</strong>
-          <p>It starts at the centre in 1945 and winds outwards to today.</p>
-        </div>
+      <h2 className="spiral-heading">The story of data engineering and AI since 1945</h2>
+      <div className="spiral-key">
+        <span className="data">Data engineering is inside the line</span>
+        <span className="ai">AI is outside the line</span>
       </div>
 
-      <div className="spiral-stage">
-        <svg viewBox={`0 0 ${SIZE} ${HEIGHT}`} aria-hidden="true" onPointerMove={(e) => e.pointerType === "mouse" && onPointer(e)} onPointerDown={onPointer}>
-          <path className="spiral-track" d={track} />
-          <path ref={lit} className="spiral-past" d={firstStretch} />
+      <svg viewBox={`0 0 ${SIZE} ${HEIGHT}`} aria-hidden="true" onPointerMove={(e) => e.pointerType === "mouse" && onPointer(e)} onPointerDown={onPointer}>
+        <path className="spiral-track" d={track} />
+        <path ref={lit} className="spiral-past" d={firstStretch} />
 
-          {decades.map(({ year, gap, d }) => (
-            <g key={year}>
-              <path className="spiral-gap" d={gap} />
-              <path id={`decade-${year}`} d={d} fill="none" />
-              <text className="spiral-decade">
-                <textPath href={`#decade-${year}`} startOffset="50%" textAnchor="middle">
-                  {year}
-                </textPath>
-              </text>
-            </g>
-          ))}
+        {decades.map(({ year, gap, d }) => (
+          <g key={year}>
+            <path className="spiral-gap" d={gap} />
+            <path id={`decade-${year}`} d={d} fill="none" />
+            <text className="spiral-decade">
+              <textPath href={`#decade-${year}`} startOffset="50%" textAnchor="middle">
+                {year}
+              </textPath>
+            </text>
+          </g>
+        ))}
 
-          {marks.map(({ m, base, dot, label }, i) => (
-            <g key={m.title} className={`spiral-mark ${m.field} ${i === index ? "active" : ""}`}>
-              <line x1={base.x} y1={base.y} x2={dot.x} y2={dot.y} />
-              <circle cx={dot.x} cy={dot.y} r={i === index ? 7 : 4.5} />
-              <path id={`milestone-${i}`} d={label.d} fill="none" />
-              <text onPointerEnter={() => pick(i)}>
-                <textPath href={`#milestone-${i}`} startOffset={label.anchor === "start" ? "0%" : "100%"} textAnchor={label.anchor as "start" | "end"}>
-                  {m.short}
-                </textPath>
-              </text>
-            </g>
-          ))}
+        {marks.map(({ m, base, dot, label }, i) => (
+          <g key={m.title} className={`spiral-mark ${m.field} ${i === index ? "active" : ""}`}>
+            <line x1={base.x} y1={base.y} x2={dot.x} y2={dot.y} />
+            <circle cx={dot.x} cy={dot.y} r={i === index ? 7 : 4.5} />
+            <path id={`milestone-${i}`} d={label.d} fill="none" />
+            <text onPointerEnter={() => pick(i)}>
+              <textPath href={`#milestone-${i}`} startOffset={label.anchor === "start" ? "0%" : "100%"} textAnchor={label.anchor as "start" | "end"}>
+                {m.short}
+              </textPath>
+            </text>
+          </g>
+        ))}
 
-          <text className="spiral-year" x={C} y={C + 18} textAnchor="middle">
-            {Math.floor(active.at)}
-          </text>
-        </svg>
-
-        <div className="spiral-notes">
-          <div className={`spiral-note data ${active.field === "data" ? "active" : ""}`}>
-            <Database />
-            <p>
-              <b>Data engineering</b> is in blue, inside the line.
-            </p>
-          </div>
-          <div className={`spiral-note ai ${active.field === "ai" ? "active" : ""}`}>
-            <Robot />
-            <p>
-              <b>AI</b> is in red, outside the line.
-            </p>
-          </div>
-          <div className="spiral-note hint">
-            <Magnifier />
-            <p>Pick any dot to read its story.</p>
-          </div>
-        </div>
-      </div>
+        <text className="spiral-year" x={C} y={C + 18} textAnchor="middle">
+          {Math.floor(active.at)}
+        </text>
+      </svg>
 
       <figcaption>
         <div className="spiral-bar">

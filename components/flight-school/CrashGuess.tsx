@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import { reward, steps } from "@/data/flight-school";
+import RollText from "@/components/RollText";
 
 // First logged step where vanilla PPO's smoothed reward rises above -0.95.
 const ANSWER = steps[reward.vanilla.findIndex((v) => v > -0.95)];
@@ -47,7 +48,7 @@ export default function CrashGuess() {
         </span>
         {!revealed ? (
           <button type="button" className="btn btn-primary" onClick={() => setRevealed(true)}>
-            Reveal the answer
+            <RollText>Reveal the answer</RollText>
           </button>
         ) : (
           <button type="button" className="btn btn-dark" onClick={() => setRevealed(false)}>

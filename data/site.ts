@@ -6,7 +6,7 @@ export const site = {
   role: "Data Engineer & Data Analyst",
   githubUser: "swiftcynic",
   githubUrl: "https://github.com/swiftcynic",
-  linkedinUrl: "https://www.linkedin.com/in/swiftcynic/",
+  linkedinUrl: "https://www.linkedin.com/in/dhruvsalot/",
   email: "dhruv.salot@outlook.com",
   resumeUrl: "/#", // PLACEHOLDER: link to a PDF in /public once ready
   location: "Sydney, Australia",
@@ -65,6 +65,35 @@ export const skillGroups = [
     title: "Analytics & ML",
     tone: "ink" as const,
     items: ["SQL, Pandas & NumPy", "XGBoost, scikit-learn, PyTorch", "MLflow & SHAP explainability", "Streamlit, Power BI & Tableau", "Matplotlib, Seaborn & ggplot2"],
+  },
+];
+
+// From Dhruv's résumé (April 2026), newest first. Paste the public credential address into `url` and the
+// card shows a "Show credential" link. Cards without one show no link.
+export const certifications: { title: string; issuer: string; year?: string; note?: string; url?: string }[] = [
+  {
+    title: "AWS Academy Data Analytics",
+    issuer: "Amazon Web Services",
+    year: "2023",
+    note: "I evaluated large datasets with AWS Athena, Glue and QuickSight to find useful insights.",
+  },
+  {
+    title: "AWS Academy Data Engineering",
+    issuer: "Amazon Web Services",
+    year: "2023",
+    note: "I built and optimised cloud ETL pipelines with AWS Glue, Redshift and Lambda.",
+  },
+  {
+    title: "AWS Academy Cloud Architecting",
+    issuer: "Amazon Web Services",
+    year: "2023",
+    note: "I designed scalable, fault-tolerant solutions that follow the AWS Well-Architected Framework.",
+  },
+  {
+    title: "AWS Academy Cloud Foundations",
+    issuer: "Amazon Web Services",
+    year: "2022",
+    note: "I learned the core AWS services, cloud security and the infrastructure behind them.",
   },
 ];
 

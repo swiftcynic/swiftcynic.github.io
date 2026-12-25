@@ -17,6 +17,7 @@ import IncentiveLoops from "@/components/case-study/IncentiveLoops";
 import LeverCompare from "@/components/case-study/LeverCompare";
 import { site } from "@/data/site";
 import "./case-study.css";
+import RollText from "@/components/RollText";
 
 export const metadata: Metadata = {
   title: `Piece rates at Lincoln Electric vs Roy's machine shop | ${site.fullName}`,
@@ -314,7 +315,7 @@ export default function PieceRatesCaseStudy() {
               <p>This is how I like to work: start from a real question, get the data right, then make the answer impossible to miss.</p>
               <div className="cta-actions">
                 <Link className="btn btn-primary btn-lg" href="/#projects">
-                  See my projects
+                  <RollText>See my projects</RollText>
                 </Link>
                 <Link className="btn btn-outline-dark btn-lg" href="/#contact">
                   Get in touch

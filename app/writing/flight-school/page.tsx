@@ -24,6 +24,7 @@ import "@fontsource/cmu-serif/latin-700.css";
 import "../piece-rates/case-study.css";
 import "../crop-pests/crop-pests.css";
 import "./flight-school.css";
+import RollText from "@/components/RollText";
 
 export const metadata: Metadata = {
   title: `I took my AI plane to flight school | ${site.fullName}`,
@@ -72,7 +73,7 @@ export default function FlightSchoolPost() {
             </div>
             <div className="hero-actions pd-hero-actions">
               <a className="btn btn-primary" href="#results">
-                Skip to the results
+                <RollText>Skip to the results</RollText>
               </a>
               <Link className="btn btn-outline-dark" href="/projects/wingstinct">
                 Wingstinct, where it started
@@ -449,7 +450,7 @@ export default function FlightSchoolPost() {
               <p>Give it easy wins first and the real stakes later. It works for pilots, and it turns out it works for neural networks too.</p>
               <div className="cta-actions">
                 <Link className="btn btn-primary btn-lg" href="/projects/wingstinct">
-                  See Wingstinct
+                  <RollText>See Wingstinct</RollText>
                 </Link>
                 <Link className="btn btn-outline-dark btn-lg" href="/#projects">
                   All projects

@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import RollText from "@/components/RollText";
 
 // "Make a guess first": the reader commits to a number before seeing how the final model did.
 export default function PestGuess() {
@@ -47,7 +48,7 @@ export default function PestGuess() {
         </span>
         {!revealed ? (
           <button type="button" className="btn btn-primary" onClick={() => setRevealed(true)}>
-            Reveal the answer
+            <RollText>Reveal the answer</RollText>
           </button>
         ) : (
           <button type="button" className="btn btn-dark" onClick={() => setRevealed(false)}>

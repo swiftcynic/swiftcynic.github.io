@@ -215,6 +215,7 @@ ul {
    Buttons: square, always
    ========================================================================== */
 .btn {
+  position: relative;
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -226,10 +227,6 @@ ul {
   font: 500 16px/24px var(--font-sans-stack);
   cursor: pointer;
   white-space: nowrap;
-  transition: filter 0.15s ease;
-}
-.btn:hover {
-  filter: brightness(1.08);
 }
 .btn-primary {
   background: var(--primary);
@@ -238,6 +235,14 @@ ul {
 .btn-dark {
   background: var(--ink);
   color: var(--on-primary);
+}
+.btn-dark,
+.btn-outline-dark {
+  transition: filter 0.15s ease;
+}
+.btn-dark:hover,
+.btn-outline-dark:hover {
+  filter: brightness(1.08);
 }
 .btn-text {
   background: transparent;
@@ -260,44 +265,44 @@ ul {
   clip-path: inset(50%);
   white-space: nowrap;
 }
-/* Letter-by-letter roll, used with components/RollText.tsx */
-.btn-roll {
-  position: relative;
-}
+/* Letter-by-letter roll on the red buttons only, used with components/RollText.tsx */
 .roll {
   display: block;
+  line-height: 24px;
+}
+/* Each word clips its own letters, so a long label can still wrap between words. */
+.roll-word {
+  display: inline-block;
   height: 24px;
   overflow: hidden;
+  vertical-align: top;
+  white-space: nowrap;
 }
-.roll span {
+.roll-letter {
   position: relative;
   display: inline-block;
-  white-space: pre;
   transition: transform 0.25s ease-in-out;
   /* rolling back starts from the last letter */
   transition-delay: calc((var(--n) - 1 - var(--i)) * 16ms);
 }
-.roll span::after {
+.roll-letter::after {
   content: attr(data-letter);
   position: absolute;
   left: 0;
   top: 100%;
 }
-.btn-roll:focus-visible .roll span {
+.btn-primary:focus-visible .roll-letter {
   transform: translateY(-100%);
   transition-delay: calc(var(--i) * 16ms);
 }
 @media (hover: hover) {
-  .btn-roll:hover {
-    filter: none; /* only the letters move, the red stays as it is */
-  }
-  .btn-roll:hover .roll span {
+  .btn-primary:hover .roll-letter {
     transform: translateY(-100%);
     transition-delay: calc(var(--i) * 16ms);
   }
 }
 @media (prefers-reduced-motion: reduce) {
-  .roll span {
+  .roll-letter {
     transition: none;
   }
 }
@@ -515,109 +520,51 @@ ul {
   background: var(--navy-deep);
   color: var(--on-primary);
 }
-.spiral-stage {
-  position: relative;
-  margin-top: var(--s-sm);
-}
-.spiral-stage > svg {
+.spiral > svg {
   display: block;
   width: 100%;
   height: auto;
   touch-action: manipulation;
 }
-/* Notes: white cards and isometric drawings that overlap the panel's edges.
-   Offsets to the left stay inside the grid gap, so they can never cover the title. */
-.spiral-note {
-  position: absolute;
-  z-index: 1;
-  background: var(--canvas);
-  color: var(--ink);
-  box-shadow: var(--shadow-2), var(--shadow-1);
+.spiral-heading {
+  font-size: 24px;
+  line-height: 32px;
+  font-weight: 500;
+  margin-bottom: var(--s-sm);
+  text-wrap: balance;
 }
-.spiral-note p {
+/* The key sits in the empty corners above the circle. */
+.spiral-key {
+  display: flex;
+  justify-content: space-between;
+  height: 36px;
+  margin-bottom: -36px;
   font-size: 13px;
   line-height: 18px;
-  color: var(--ink-muted);
+  color: var(--ink-pale);
 }
-.spiral-note b {
-  font-weight: 600;
-  color: var(--ink);
+.spiral-key span {
+  position: relative;
+  max-width: 136px;
+  padding-left: 17px;
 }
-.spiral-note.data {
-  border-left: 4px solid var(--data);
+.spiral-key .ai {
+  max-width: 96px;
 }
-.spiral-note.ai {
-  border-left: 4px solid var(--ai);
-}
-.iso {
-  display: block;
-  overflow: visible;
-  fill: none;
-  stroke: var(--ink);
-  stroke-width: 2;
-  stroke-linejoin: round;
-  stroke-linecap: round;
-  /* a thin white edge keeps the dark outline visible where a drawing crosses the navy panel */
-  filter: drop-shadow(1.5px 0 0 var(--canvas)) drop-shadow(-1.5px 0 0 var(--canvas)) drop-shadow(0 1.5px 0 var(--canvas))
-    drop-shadow(0 -1.5px 0 var(--canvas)) drop-shadow(0 6px 8px rgba(11, 32, 38, 0.28));
-  transition: transform 0.4s ease;
-}
-.spiral-note.active .iso {
-  transform: translateY(-6px);
-}
-.spiral-note.intro {
-  top: -68px;
-  left: -48px;
-  width: 304px;
-  padding: 14px 16px 14px 96px;
-}
-.spiral-note.intro strong {
-  display: block;
-  margin-bottom: 4px;
-  font-size: 16px;
-  line-height: 22px;
-  font-weight: 600;
-}
-.spiral-note.intro .iso {
+.spiral-key span::before {
+  content: "";
   position: absolute;
-  left: -14px;
-  bottom: 10px;
-  width: 98px;
+  left: 0;
+  top: 5px;
+  width: 9px;
+  height: 9px;
+  border-radius: var(--r-full);
 }
-.spiral-notes .spiral-note {
-  padding: 8px 10px;
+.spiral-key .data::before {
+  background: var(--data);
 }
-.spiral-notes .iso {
-  position: absolute;
-  bottom: calc(100% - 10px);
-}
-.spiral-note.data {
-  left: -72px;
-  bottom: 0;
-  width: 158px;
-}
-.spiral-note.data .iso {
-  left: 8px;
-  width: 70px;
-}
-.spiral-note.ai {
-  right: -48px;
-  top: -20px;
-  width: 146px;
-}
-.spiral-note.ai .iso {
-  right: 14px;
-  width: 72px;
-}
-.spiral-note.hint {
-  right: -48px;
-  bottom: -8px;
-  width: 118px;
-}
-.spiral-note.hint .iso {
-  right: 4px;
-  bottom: calc(100% - 6px);
-  width: 74px;
+.spiral-key .ai::before {
+  background: var(--ai);
 }
 .spiral-track,
 .spiral-past {
@@ -736,58 +683,15 @@ ul {
   stroke: currentColor;
   stroke-width: 1.8;
 }
-/* Stacked under the title, the panel fills the page, so the notes stay within the page margins. */
-@media (max-width: 768px) {
-  .spiral-note.intro {
-    left: -16px;
-    top: -44px;
-  }
-  .spiral-note.intro .iso {
-    left: 4px;
-    bottom: 14px;
-    width: 80px;
-  }
-  .spiral-stage {
-    margin-top: var(--s-xl);
-  }
-  .spiral-note.data {
-    left: -40px;
-  }
-  .spiral-note.ai,
-  .spiral-note.hint {
-    right: -40px;
-  }
-}
 /* In a narrow panel the curved labels would be too small to read, so the dots
    grow and the text below the chart does the naming. */
 @container (max-width: 470px) {
-  .spiral-note.intro {
-    left: -8px;
-    top: -36px;
-    width: min(304px, 100cqw);
+  .spiral-heading {
+    font-size: 20px;
+    line-height: 28px;
   }
-  .spiral-note.intro .iso {
-    left: 4px;
-    bottom: 14px;
-    width: 80px;
-  }
-  .spiral-stage {
-    margin-top: 80px;
-  }
-  /* The corners are too tight for cards here, so they sit in a row under the chart. */
-  .spiral-notes {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: var(--s-xs);
-    margin: 52px 0 var(--s-sm);
-  }
-  .spiral-notes .spiral-note {
-    position: relative;
-    inset: auto;
-    width: auto;
-  }
-  .spiral-note.hint {
-    display: none;
+  .spiral-key {
+    margin-bottom: 0;
   }
   .spiral-mark text {
     display: none;
@@ -805,15 +709,17 @@ ul {
     min-height: 120px;
   }
 }
+@container (max-width: 310px) {
+  .spiral-readout {
+    min-height: 148px;
+  }
+}
 @media (max-width: 640px) {
   .spiral {
     padding: var(--s-md);
   }
 }
 @media (prefers-reduced-motion: reduce) {
-  .iso {
-    transition: none;
-  }
   .open-to-work::before {
     animation: none;
   }
@@ -1113,6 +1019,50 @@ ul {
   border-bottom: 1px solid rgba(255, 255, 255, 0.08);
 }
 
+/* Certifications under the skills (badge-card in design.md) */
+.certs {
+  margin-top: var(--s-section);
+}
+.cert-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: var(--s-lg);
+  margin-top: var(--s-lg);
+}
+.cert-card {
+  display: flex;
+  flex-direction: column;
+  background: var(--canvas);
+  box-shadow: var(--shadow-1);
+}
+.cert-meta {
+  display: flex;
+  justify-content: space-between;
+  gap: var(--s-sm);
+  padding: var(--s-md) var(--s-lg);
+  background: var(--surface-warm);
+}
+.cert-body {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  padding: var(--s-lg);
+}
+.cert-body h4 {
+  font-size: 20px;
+  line-height: 28px;
+  font-weight: 700;
+}
+.cert-body p {
+  margin-top: var(--s-xs);
+  color: var(--ink-muted);
+}
+.cert-body .text-link {
+  margin-top: auto;
+  padding-top: var(--s-md);
+}
+
 /* ==========================================================================
    Writing (spotlight cards)
    ========================================================================== */
@@ -1149,13 +1099,86 @@ ul {
   color: var(--ink);
   font-weight: 500;
 }
-.writeup-link img {
+/* The picture lifts and zooms on hover while the red arrow opens into a label. */
+.writeup-img {
+  position: relative;
+  overflow: hidden;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+.writeup-img img {
   width: 100%;
   aspect-ratio: 16 / 9;
   object-fit: cover;
   display: block;
+  transition: transform 0.5s ease;
 }
-.writeup-link:hover span {
+.writeup-cue {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  display: flex;
+  height: 40px;
+  background: var(--primary);
+  color: var(--on-primary);
+  font-size: 14px;
+  line-height: 40px;
+}
+.writeup-cue-text {
+  display: grid;
+  grid-template-columns: 0fr;
+  white-space: nowrap;
+  transition: grid-template-columns 0.3s ease;
+}
+.writeup-cue-text > span {
+  overflow: hidden;
+  min-width: 0;
+}
+.writeup-cue-text > span::before {
+  content: "";
+  display: inline-block;
+  width: 14px;
+}
+.writeup-cue-arrow {
+  width: 40px;
+  text-align: center;
+  font-size: 18px;
+}
+.writeup-link:focus-visible .writeup-cue-text {
+  grid-template-columns: 1fr;
+}
+@media (hover: hover) {
+  .writeup-link:hover .writeup-img {
+    transform: translateY(-6px);
+    box-shadow: var(--shadow-3);
+  }
+  .writeup-link:hover .writeup-img img {
+    transform: scale(1.06);
+  }
+  .writeup-link:hover .writeup-cue-text {
+    grid-template-columns: 1fr;
+  }
+}
+/* Touch screens have no hover, so the label is always open there. */
+@media (hover: none) {
+  .writeup-cue-text {
+    grid-template-columns: 1fr;
+  }
+}
+.writeup-link:active .writeup-img {
+  transform: scale(0.98);
+}
+@media (prefers-reduced-motion: reduce) {
+  .writeup-img,
+  .writeup-img img,
+  .writeup-cue-text {
+    transition: none;
+  }
+  .writeup-link .writeup-img,
+  .writeup-link .writeup-img img {
+    transform: none !important;
+  }
+}
+.writeup-link:hover .writeup-title {
   color: var(--link);
 }
 .spotlight-title {
@@ -1324,6 +1347,9 @@ ul {
     grid-template-columns: 1fr;
     gap: var(--s-xxl);
   }
+  .cert-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
   .footer-grid {
     grid-template-columns: 1fr 1fr;
   }
@@ -1364,6 +1390,7 @@ ul {
 @media (max-width: 640px) {
   .card-grid,
   .spotlight-grid,
+  .cert-grid,
   .footer-grid {
     grid-template-columns: 1fr;
   }
